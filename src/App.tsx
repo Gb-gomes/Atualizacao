@@ -67,20 +67,22 @@ export default function App() {
   }
 
   // Funções de manipulação de tickets
-  const handleSubmitTicket = (ticketData: Omit<Ticket, 'id' | 'status' | 'createdAt' | 'updatedAt' | 'comments'>) => {
-    const newTicket: Ticket = {
-      ...ticketData,
-      id: Date.now().toString(),
-      status: 'open',
-      createdAt: new Date(),
-      updatedAt: new Date(),
-      comments: []
-    };
-    setTickets(prev => [newTicket, ...prev]);
-    setActiveView('tickets');
-    toast.success('Chamado enviado com sucesso!');
+ const handleSubmitTicket = (ticketData: Omit<Ticket, 'id' | 'status' | 'createdAt' | 'updatedAt' | 'comments'>) => {
+  const newTicket: Ticket = {
+    ...ticketData,
+    id: Date.now().toString(),
+    status: 'open',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    comments: [],
+    attachments: ticketData.attachments || [],
+    equipmentNumber: ticketData.equipmentNumber || '',
+    location: ticketData.location || ''
   };
-
+  setTickets(prev => [newTicket, ...prev]);
+  setActiveView('tickets');
+  toast.success('Chamado enviado com sucesso!');
+};
   const handleStatusUpdate = (ticketId: string, status: Ticket['status']) => {
     setTickets(prev => prev.map(ticket => 
       ticket.id === ticketId 
